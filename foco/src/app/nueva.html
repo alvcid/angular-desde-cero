@@ -1,0 +1,20 @@
+<form [formGroup]="formulario" (ngSubmit)="enviar()">
+  <h2>Nueva sesión</h2>
+  <label for="titulo">Qué vas a estudiar</label>
+  <input id="titulo" formControlName="titulo" maxlength="60" required
+         placeholder="Ej. Leer el tema 4" aria-describedby="ayuda-titulo">
+  <small id="ayuda-titulo">
+    @if (formulario.controls.titulo.touched && formulario.controls.titulo.invalid) {
+      Escribe al menos tres caracteres sin contar los espacios.
+    }
+  </small>
+  <label for="minutos">Duración en minutos</label>
+  <input id="minutos" type="number" formControlName="minutos"
+         min="5" max="180" required aria-describedby="ayuda-minutos">
+  <small id="ayuda-minutos">
+    @if (formulario.controls.minutos.touched && formulario.controls.minutos.invalid) {
+      Introduce un número entero entre 5 y 180.
+    }
+  </small>
+  <button class="principal" type="submit">Añadir sesión <span aria-hidden="true">+</span></button>
+</form>

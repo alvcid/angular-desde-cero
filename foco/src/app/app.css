@@ -1,0 +1,19 @@
+header { background: white; border-bottom: 1px solid var(--borde); }
+nav, main { width: min(990px, 91%); margin: auto; }
+nav { display: flex; align-items: center; gap: clamp(18px, 4vw, 40px); }
+nav a {
+  text-decoration: none; font-weight: 600; color: #615f79;
+  padding: 23px 0 20px; border-bottom: 3px solid transparent;
+}
+nav .activo { color: var(--tinta); border-color: var(--tinta); }
+nav .marca {
+  margin-right: auto; display: flex; align-items: center;
+  font-size: 26px; letter-spacing: -1px; color: #211c3a; font-weight: 800;
+}
+i {
+  width: 7px; height: 25px; transform: skew(-20deg);
+  border-radius: 2px; margin: 0 31px 0 4px; background: var(--tinta);
+  box-shadow: 9px 0 #9581ff, 18px 0 #c6bcff;
+}
+main { padding: clamp(32px, 6vw, 72px) 0; }
+[role="alert"] { color: #922440; }

@@ -1,0 +1,11 @@
+<header>
+  <nav aria-label="Navegación principal">
+    <a class="marca" routerLink="/plan"><i aria-hidden="true"></i>Foco</a>
+    <a routerLink="/plan" routerLinkActive="activo" ariaCurrentWhenActive="page">Mi plan</a>
+    <a routerLink="/progreso" routerLinkActive="activo" ariaCurrentWhenActive="page">Progreso</a>
+  </nav>
+</header>
+<main>
+  @if (plan.aviso()) { <p role="alert">{{ plan.aviso() }}</p> }
+  <router-outlet />
+</main>

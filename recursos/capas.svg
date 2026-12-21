@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 420">
+<defs>
+ <linearGradient id="rose" x2="1" y2=".48"><stop stop-color="#ff503c"/><stop offset=".48" stop-color="#f80050"/><stop offset="1" stop-color="#b70fdc"/></linearGradient>
+ <linearGradient id="f" x2="1" y2=".1"><stop stop-color="#e10939"/><stop offset=".5" stop-color="#bd003c"/><stop offset=".52" stop-color="#9d0051"/><stop offset="1" stop-color="#8707c0"/></linearGradient>
+ <linearGradient id="v" x2="1" y2=".3"><stop stop-color="#aa79ff"/><stop offset=".6" stop-color="#8541f7"/><stop offset="1" stop-color="#6332ee"/></linearGradient>
+ <linearGradient id="e" x2="1" y2=".1"><stop stop-color="#8551e7"/><stop offset=".5" stop-color="#7231de"/><stop offset=".52" stop-color="#6024be"/><stop offset="1" stop-color="#4918b5"/></linearGradient>
+ <linearGradient id="b" x2="1" y2=".3"><stop stop-color="#8391fc"/><stop offset="1" stop-color="#435ded"/></linearGradient>
+ <linearGradient id="c" x2="1" y2=".1"><stop stop-color="#556bf5"/><stop offset=".5" stop-color="#404edd"/><stop offset=".52" stop-color="#3038a7"/><stop offset="1" stop-color="#344bce"/></linearGradient>
+ <filter id="shadow" x="-35%" y="-50%" width="180%" height="230%"><feGaussianBlur stdDeviation="13"/></filter>
+ <path id="tile" d="M62 105Q44 95 62 85L216 8Q235 -2 254 8L408 85Q426 95 408 105L254 182Q235 192 216 182Z"/>
+ <path id="edge" d="M53 95V112Q53 118 62 123L216 200Q235 210 254 200L408 123Q417 118 417 112V95Z"/>
+ <pattern id="grid" width="48" height="24" patternUnits="userSpaceOnUse"><path d="M0 0L48 24M48 0L0 24" stroke="white" stroke-width=".75" opacity=".55"/></pattern>
+</defs>
+<g fill="none" stroke="#958bbd" stroke-width="1" opacity=".55" stroke-dasharray="4 5">
+<path d="M54 114V297M416 114V297M235 205V383M235 10V0M235 397V410"/>
+<path d="M10 294 235 407 455 297M10 103 235 215 455 105M138 28 21 87M335 30 460 92"/>
+</g>
+<g transform="translate(0 203)">
+<use href="#tile" fill="#5737af" opacity=".24" filter="url(#shadow)" y="10"/>
+<use href="#edge" fill="url(#c)"/><use href="#tile" fill="url(#b)"/><use href="#tile" fill="url(#grid)" opacity=".55"/>
+</g>
+<g transform="translate(0 113)">
+<use href="#tile" fill="#321883" opacity=".42" filter="url(#shadow)" y="53"/>
+<use href="#edge" fill="url(#e)"/><use href="#tile" fill="url(#v)"/><use href="#tile" fill="url(#grid)"/>
+</g>
+<g transform="translate(0 23)">
+<use href="#tile" fill="#421388" opacity=".44" filter="url(#shadow)" y="51"/>
+<use href="#edge" fill="url(#f)"/><use href="#tile" fill="url(#rose)"/>
+<path d="M61 104L216 181Q235 191 254 181L408 104" fill="none" stroke="#ffa0d5" stroke-width="1.25"/>
+<g transform="matrix(1 .5 -1 .5 235 -1)">
+<path d="M96 21 162 44 152 134 96 167 40 134 30 44Z" fill="#fff" opacity=".19"/>
+<path fill="white" fill-rule="evenodd" d="M96 29 147 138H125L116 117H76L67 138H45ZM96 72 83 101H109Z"/>
+</g>
+</g>
+<g fill="none" stroke="#74708d" stroke-width="1.4">
+<path d="M379 145H429L447 127H469M379 235H429L447 217H469M379 325H429L447 307H469"/>
+</g>
+<g fill="#fff"><circle cx="379" cy="145" r="3.5"/><circle cx="379" cy="235" r="3.5"/><circle cx="379" cy="325" r="3.5"/></g>
+<g font-family="Consolas,monospace" font-size="16" font-weight="bold" letter-spacing="1" fill="#4a405d">
+<text x="481" y="133">HTML</text><text x="481" y="223">CSS</text><text x="481" y="313">TS</text>
+</g>
+</svg>

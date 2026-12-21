@@ -1,0 +1,18 @@
+<h1>Mi progreso</h1>
+<p class="intro">Tiempo de estudio según la duración de cada sesión.</p>
+<section class="resumen">
+  <div class="anillo" [style.--avance]="plan.porcentaje() + '%'">
+    <strong>{{ plan.porcentaje() }} %</strong>
+  </div>
+  <div>
+    <h2>{{ plan.estudiado() }} de {{ plan.total() }} minutos</h2>
+    @if (plan.total() === 0) {
+      <p>Añade una sesión para empezar a medir tu avance.</p>
+    } @else if (plan.estudiado() === plan.total()) {
+      <p>Has terminado todas las sesiones del plan.</p>
+    } @else {
+      <p>Te quedan <app-duracion [minutos]="plan.total() - plan.estudiado()" /> de estudio.</p>
+    }
+    <a routerLink="/plan">Volver a mi plan →</a>
+  </div>
+</section>

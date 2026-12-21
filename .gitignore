@@ -1,0 +1,10 @@
+*.pdf
+*.docx
+*.vtt
+*.zip
+*.log
+node_modules/
+.angular/
+dist/
+.env
+.env.*
