@@ -37,5 +37,3 @@ Abre [localhost:4200](http://localhost:4200/). El plan se conserva por origen, d
 - [demo](demo) contiene la copia distribuible del planificador y los avisos de terceros.
 
 GitHub Pages sirve la raíz de la rama `main`. Tras modificar la plantilla o los componentes del tutorial, ejecuta `npm run guia`. Al modificar Foco, copia el resultado de `npm run demo` en `demo/index.html` y su archivo `3rdpartylicenses.txt` en `demo/`. Actualiza también los ejemplos de la guía si el cambio afecta al código explicado.
-
-El proyecto se ha desarrollado con asistencia de IA para el diseño, la redacción, la implementación y las pruebas.
