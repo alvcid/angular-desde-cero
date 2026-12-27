@@ -1,11 +1,36 @@
 <header>
-  <nav aria-label="Navegación principal">
-    <a class="marca" routerLink="/plan"><i aria-hidden="true"></i>Foco</a>
-    <a routerLink="/plan" routerLinkActive="activo" ariaCurrentWhenActive="page">Mi plan</a>
-    <a routerLink="/progreso" routerLinkActive="activo" ariaCurrentWhenActive="page">Progreso</a>
-  </nav>
+  <div class="limite barra">
+    <a class="marca" routerLink="/plan" aria-label="Foco, ir al plan">
+      <svg viewBox="0 0 42 38" width="38" height="35" aria-hidden="true">
+        <g transform="skewX(-19)">
+          <rect x="12" y="5" width="9" height="30" rx="3" fill="currentColor" />
+          <rect x="24" y="5" width="9" height="30" rx="3" fill="currentColor" opacity=".72"/>
+          <rect x="36" y="5" width="9" height="21" rx="3" fill="currentColor" opacity=".45"/>
+        </g>
+      </svg>Foco
+    </a>
+    <nav aria-label="Navegación principal">
+      <a routerLink="/plan" routerLinkActive="activo" ariaCurrentWhenActive="page">
+        <app-icono nombre="lista" />Mi plan
+      </a>
+      <a routerLink="/progreso" routerLinkActive="activo" ariaCurrentWhenActive="page">
+        <app-icono nombre="grafico" />Progreso
+      </a>
+    </nav>
+    <div class="ajustes">
+      @if (reloj.empezado() || reloj.finalizado()) {
+        <button class="mini" (click)="irAlReloj()" aria-label="Ir al temporizador" title="Ir al temporizador">
+          <app-icono nombre="reloj" />{{ reloj.lectura() }}
+        </button>
+      }
+      <button class="tema" (click)="cambiarTema()" aria-label="Modo oscuro"
+              [attr.aria-pressed]="oscuro()" [title]="oscuro() ? 'Activar modo claro' : 'Activar modo oscuro'">
+        <app-icono [nombre]="oscuro() ? 'sol' : 'luna'" />
+      </button>
+    </div>
+  </div>
 </header>
-<main>
+<main class="limite">
   @if (plan.aviso()) { <p role="alert">{{ plan.aviso() }}</p> }
   <router-outlet />
 </main>

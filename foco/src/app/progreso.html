@@ -1,18 +1,27 @@
-<h1>Mi progreso</h1>
-<p class="intro">Tiempo de estudio según la duración de cada sesión.</p>
-<section class="resumen">
-  <div class="anillo" [style.--avance]="plan.porcentaje() + '%'">
-    <strong>{{ plan.porcentaje() }} %</strong>
+<div class="linea cabecera">
+  <h1>Mi progreso</h1>
+  <a class="secundario" routerLink="/plan"><app-icono nombre="volver" />Mi plan</a>
+</div>
+<div class="columnas">
+  <div class="plan">
+    <app-panel />
+    <section class="tarjeta desglose">
+      <h2>Tiempo por asignatura</h2>
+      <p>{{ plan.estudiado() }} de {{ plan.total() }} minutos completados</p>
+      @for (grupo of plan.porAsignatura(); track grupo.nombre) {
+        <div [class]="'grupo ' + grupo.color">
+          <div class="linea">
+            <strong><app-icono [nombre]="grupo.icono" />{{ grupo.nombre }}</strong>
+            <span><app-duracion [minutos]="grupo.hecho" /> / <app-duracion [minutos]="grupo.total" /></span>
+          </div>
+          <progress [attr.aria-label]="grupo.nombre" [value]="grupo.hecho" [max]="grupo.total">
+            {{ grupo.avance }} %
+          </progress>
+        </div>
+      } @empty {
+        <a routerLink="/plan">Añade una sesión para empezar a medir tu avance.</a>
+      }
+    </section>
   </div>
-  <div>
-    <h2>{{ plan.estudiado() }} de {{ plan.total() }} minutos</h2>
-    @if (plan.total() === 0) {
-      <p>Añade una sesión para empezar a medir tu avance.</p>
-    } @else if (plan.estudiado() === plan.total()) {
-      <p>Has terminado todas las sesiones del plan.</p>
-    } @else {
-      <p>Te quedan <app-duracion [minutos]="plan.total() - plan.estudiado()" /> de estudio.</p>
-    }
-    <a routerLink="/plan">Volver a mi plan →</a>
-  </div>
-</section>
+  <app-reloj />
+</div>

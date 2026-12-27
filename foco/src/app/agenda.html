@@ -1,38 +1,74 @@
-<h1>Mi plan de estudio</h1>
-<p class="intro" aria-live="polite">
-  {{ plan.hechas().length }} de {{ plan.sesiones().length }} sesiones completadas
-  · {{ plan.total() - plan.estudiado() }} min pendientes
-</p>
+<div class="linea cabecera">
+  <h1>Mi plan de estudio</h1>
+  <button class="principal" (click)="editor.abrir()"><app-icono nombre="mas" />Nueva sesión</button>
+</div>
+<app-nueva #editor (guardada)="mostrarTodas($event)" />
 <div class="columnas">
-  <section aria-label="Sesiones del plan">
-    <div class="filtros" role="group" aria-label="Filtrar por estado">
-      @for (f of filtros; track f) {
-        <button [attr.aria-pressed]="filtro() === f"
-                (click)="filtro.set(f); mensaje.set('')">{{ f }}</button>
+  <div class="plan">
+    <app-panel />
+    <section aria-label="Sesiones del plan" class="sesiones">
+      <div class="linea controles">
+        <div class="filtros" role="group" aria-label="Filtrar por estado">
+          @for (f of filtros; track f) {
+            <button [attr.aria-pressed]="filtro() === f"
+                    (click)="filtro.set(f); mensaje.set('')">{{ f }}</button>
+          }
+        </div>
+        <label class="selector" [class.filtrado]="asignatura()">
+          <app-icono nombre="filtro" />
+          <span>{{ asignatura() || 'Asignatura' }}</span>
+          <app-icono nombre="abajo" />
+          <select #categoria aria-label="Filtrar por asignatura" [value]="asignatura()"
+                  (change)="asignatura.set(categoria.value); mensaje.set('')">
+            <option value="">Todas las asignaturas</option>
+            @for (a of opciones; track a.nombre) {
+              <option [value]="a.nombre">{{ a.nombre }}</option>
+            }
+          </select>
+        </label>
+      </div>
+      @if (asignatura()) {
+        <button class="filtro-movil" (click)="asignatura.set('')" aria-label="Quitar filtro de asignatura">
+          {{ asignatura() }} <app-icono nombre="cerrar" />
+        </button>
       }
-    </div>
-    <ul>
-      @for (s of visibles(); track s.id) {
-        <li>
-          <label [class.hecha]="s.hecha">
-            <input type="checkbox" [checked]="s.hecha"
-                   (change)="plan.alternar(s.id); mensaje.set('')">
-            {{ s.titulo }}
-          </label>
-          <span class="tiempo"><app-duracion [minutos]="s.minutos" /></span>
-          <button class="quitar" [attr.aria-label]="'Eliminar ' + s.titulo"
-                  (click)="quitar(s.id, s.titulo)">
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 6H21M9 6V3H15V6M5 6L6 21H18L19 6M10 10V17M14 10V17"
-                    fill="none" stroke="currentColor" stroke-width="1.7"/>
-            </svg>
-          </button>
-        </li>
-      } @empty {
-        <li>Sin sesiones en esta vista. Añade una sesión o cambia el filtro.</li>
-      }
-    </ul>
-    <p role="status">{{ mensaje() }}</p>
-  </section>
-  <app-nueva (creada)="mostrarNueva($event)" />
+      <ul>
+        @for (s of visibles(); track s.id) {
+          <li class="tarjeta fila" [class.hecha]="s.hecha">
+            <label>
+              <input type="checkbox" [checked]="s.hecha" [attr.aria-label]="s.titulo"
+                     (change)="cambiar(s)">
+              <span class="detalle">
+                <strong>{{ s.titulo }}</strong>
+                <span class="datos">
+                  <span [class]="'etiqueta ' + materia(s.asignatura).color">
+                    <app-icono [nombre]="materia(s.asignatura).icono" />{{ s.asignatura }}
+                  </span>
+                  <span class="duracion"><app-icono nombre="tiempo" /><app-duracion [minutos]="s.minutos" /></span>
+                </span>
+              </span>
+            </label>
+            <div class="acciones">
+              <button class="icono" title="Editar sesión" [attr.aria-label]="'Editar ' + s.titulo"
+                      (click)="editor.abrir(s)"><app-icono nombre="editar" /></button>
+              <button class="icono eliminar" title="Eliminar sesión" [attr.aria-label]="'Eliminar ' + s.titulo"
+                      (click)="quitar(s)"><app-icono nombre="borrar" /></button>
+            </div>
+          </li>
+        } @empty {
+          <li class="tarjeta vacio">
+            @if (plan.sesiones().length) {
+              <p>No hay sesiones con esos filtros.</p>
+              <button class="enlace" (click)="mostrarTodas()">Ver todas las sesiones</button>
+            } @else {
+              <p>Tu plan está vacío.</p>
+              <button class="enlace" (click)="editor.abrir()">Añadir la primera sesión</button>
+            }
+          </li>
+        }
+      </ul>
+      <p class="sr" role="status">{{ mensaje() }}</p>
+    </section>
+  </div>
+  <app-reloj />
 </div>

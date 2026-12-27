@@ -1,0 +1,74 @@
+<section class="panel" aria-label="Resumen del plan">
+  <div class="anillo">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="base" cx="60" cy="60" r="52" />
+      <circle class="cuenta" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100"
+              [attr.stroke-dashoffset]="100 - plan.porcentaje()" />
+    </svg>
+    <strong>{{ plan.porcentaje() }}<span> %</span></strong>
+  </div>
+  <div class="cifras" aria-live="polite">
+    <h2>Progreso del plan</h2>
+    <p><app-icono nombre="hecho" /><span><b>{{ plan.hechas().length }} de {{ plan.sesiones().length }}</b> {{ plan.sesiones().length === 1 ? 'sesión completada' : 'sesiones completadas' }}</span></p>
+    <p><app-icono nombre="tiempo" /><span><b><app-duracion [minutos]="plan.restante()" /></b> pendientes</span></p>
+  </div>
+
+  <!-- Ilustración propia. El contenido del panel se presenta también como texto. -->
+  <svg class="libros" viewBox="0 0 290 180" aria-hidden="true">
+    <defs>
+      <linearGradient id="papel" x2="1" y2=".3">
+        <stop stop-color="#f8f6ff"/><stop offset="1" stop-color="#dcd6ff"/>
+      </linearGradient>
+      <linearGradient id="tapa" x2="1" y2="0">
+        <stop stop-color="#563aca"/><stop offset=".55" stop-color="#8364fc"/><stop offset="1" stop-color="#ad99ff"/>
+      </linearGradient>
+      <linearGradient id="luz" x2="1" y2="1">
+        <stop stop-color="#fff5bf"/><stop offset=".6" stop-color="#ffbf65"/><stop offset="1" stop-color="#ff8d58"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="153" cy="154" rx="112" ry="9" fill="#8461d9" opacity=".16"/>
+    <path d="M37 122Q10 93 47 77T108 32Q130 8 168 33" stroke="#8871ea" stroke-dasharray="3 5" stroke-linecap="round" fill="none"/>
+    <g fill="#9277ef">
+      <path d="M61 35q2 11 12 13-10 2-12 13-2-11-12-13 10-2 12-13M247 48q1 7 8 8-7 1-8 9-1-8-8-9 7-1 8-8"/>
+      <circle cx="186" cy="26" r="3"/><circle cx="268" cy="91" r="2"/><circle cx="25" cy="67" r="2"/>
+    </g>
+    <path fill="#f2a748" d="M218 15q1 13 14 15-13 2-14 15-2-13-14-15 12-2 14-15M103 24q1 6 7 7-6 2-7 8-2-6-8-8 6-1 8-7"/>
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M65 124 148 105 232 130V144L143 163 65 139Q56 131 65 124" fill="#382778" />
+      <path d="M141 144 232 126Q226 134 231 141L142 160Z" fill="url(#papel)"/>
+      <path d="M148 151 225 135M148 155 223 139" stroke="#b1a6ed" stroke-width="1.2"/>
+      <path d="M65 123 143 149 234 128 155 102Z" fill="#7254d9"/>
+      <path d="M65 123Q54 130 65 141L143 163Q136 154 143 149Z" fill="#5138b0"/>
+      <path d="M79 131l40 12" stroke="#957df7" stroke-width="2.4"/>
+      <path d="M53 109 151 90 216 110V127L128 146 53 123Q45 115 53 109" fill="#d26d3f"/>
+      <path d="M129 128 215 110Q209 118 214 125L128 143Z" fill="#fff5db"/>
+      <path d="M137 134 208 119M144 137 210 123" stroke="#efcf98"/>
+      <path d="M53 108 129 131 217 111 142 89Z" fill="#ffb452"/>
+      <path d="M53 108Q44 115 53 124L129 146Q124 137 129 131Z" fill="url(#luz)"/>
+      <path d="M63 113Q58 119 63 126M72 115Q67 121 72 129" fill="none" stroke="#fff4cc" stroke-width="3"/>
+      <path d="M67 93 152 68 242 89 245 105 147 133 65 109Z" fill="#5330b0"/>
+      <path d="M151 114 242 90Q237 96 242 103L150 129Z" fill="url(#papel)"/>
+      <path d="M154 121 237 98M161 123 237 102" stroke="#b5abe7"/>
+      <path d="M65 92 149 117 244 90 162 65Z" fill="#9a85fb"/>
+      <path d="M65 92Q54 101 65 110L148 133Q144 123 149 117Z" fill="url(#tapa)"/>
+      <path d="M84 105l43 13" stroke="#cec2ff" stroke-width="3"/>
+      <path d="M184 111q4 7 0 25l9-8 7 3q2-16-1-25" fill="#ff785f"/>
+      <path d="M61 85 138 107Q146 116 156 109L235 88 199 53 155 71 93 52Z"
+            stroke="#473298" stroke-width="5" fill="#5b42c6"/>
+      <path d="M62 84Q104 77 146 108 194 82 234 88L208 56 149 69 83 48Z" fill="#cabdf8"/>
+      <path d="M64 82Q107 74 146 107L149 69Q122 41 92 39Z" fill="url(#papel)" />
+      <path d="M64 81Q113 71 146 107L149 69Q124 39 94 38Z" fill="#fff"/>
+      <path d="M146 107Q185 76 231 85L203 42Q174 45 149 69Z" fill="url(#papel)"/>
+      <path d="M146 107Q181 73 228 81L201 40Q166 46 149 69Z" fill="#fff"/>
+      <path d="M146 107Q152 83 171 51L149 69Z" fill="#ece7ff"/>
+      <path d="M93 50q29 1 43 20m-48-13q27 1 45 19m-50-12q29 1 46 17m40-12q12-11 30-14m-32 21q17-13 38-15m-38 21q17-11 42-14"
+            fill="none" stroke="#c7b9f4" stroke-width="2.4"/>
+      <g transform="translate(214 17) rotate(34)">
+        <path d="M0 5Q6 0 12 5V71L6 87 0 71Z" fill="#723619" stroke="#974620"/>
+        <path d="M0 7H12V70H0Z" fill="#ffab34"/><path d="M0 7H5V70H0Z" fill="#ffe17f"/>
+        <path d="M0 70H12L6 87Z" fill="#ffddb1"/><path d="M4 81H8L6 87Z" fill="#3a2869"/>
+        <rect y="1" width="12" height="10" rx="3" fill="#ff8872"/><path d="M0 11H12" stroke="#6451ad" stroke-width="5"/>
+      </g>
+    </g>
+  </svg>
+</section>

@@ -11,6 +11,7 @@ function cargar(extension) {
 const css = cargar('.css');
 const js = cargar('.js').replace(/<\/script/gi, '<\\/script');
 const html = readFileSync('src/index.html', 'utf8')
+  .replace('manrope.woff2', 'data:font/woff2;base64,' + readFileSync('public/manrope.woff2').toString('base64'))
   .replace('<base href="/">', '')
   .replace('</head>', () => '<style>' + css + '</style></head>')
   .replace('</body>', () => '<script type="module">' + js + '</script></body>');
